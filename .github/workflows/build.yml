@@ -1,0 +1,13 @@
+name: build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile
+        run: |
+          swiftc -O -parse-as-library -swift-version 5 \
+            -framework AppKit -framework SwiftUI -framework WebKit \
+            -framework MediaPlayer -framework Carbon -framework ServiceManagement \
+            -target arm64-apple-macos13.0 main.swift -o VKMusicMac
